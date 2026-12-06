@@ -1,0 +1,1337 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neko Japanese Hub • N5 Kanji Flashcards (1 - 397)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@500;700&family=Noto+Sans+Myanmar:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cream: '#FBF8F3',
+                        cardwhite: '#FFFFFF',
+                        navy: '#12213A',
+                        navylight: '#1E345A',
+                        charcoal: '#1E242B',
+                        slateink: '#5A6577',
+                        warmborder: '#E6DFD3',
+                        gold: '#C6922A',
+                        goldsoft: '#F6EBD2'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'Noto Sans Myanmar', 'sans-serif'],
+                        jp: ['Noto Sans JP', 'sans-serif']
+                    }
+                }
+            }
+        };
+    </script>
+    <style>
+        /* Base minimalist styling for Neko Japanese Hub */
+        body {
+            background-color: #FBF8F3;
+            color: #1E242B;
+            font-family: 'Inter', 'Noto Sans Myanmar', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* 3D card perspective and flip mechanics */
+        .flashcard-scene {
+            perspective: 1200px;
+            width: 100%;
+            min-height: 290px;
+        }
+
+        .flashcard-inner {
+            position: relative;
+            width: 100%;
+            min-height: 290px;
+            transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+            transform-style: preserve-3d;
+        }
+
+        .flashcard-inner.is-flipped {
+            transform: rotateY(180deg);
+        }
+
+        .flashcard-face {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            background-color: #FFFFFF;
+            border: 1px solid #E6DFD3;
+            border-radius: 1.25rem;
+            box-shadow: 0 10px 28px -10px rgba(18, 33, 58, 0.12);
+        }
+
+        .flashcard-back {
+            transform: rotateY(180deg);
+        }
+
+        /* Subtle custom scrollbar for horizontal chapter pills on mobile */
+        .no-scrollbar::-webkit-scrollbar {
+            height: 5px;
+        }
+
+        .no-scrollbar::-webkit-scrollbar-thumb {
+            background: #D8CFC0;
+            border-radius: 9999px;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col bg-cream text-charcoal antialiased">
+    <!-- Top Header Bar with Neko Japanese Hub Paw Emblem -->
+    <header class="sticky top-0 z-30 bg-cream/95 backdrop-blur border-b border-warmborder">
+        <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+                <!-- Minimalist Paw in Circle Emblem -->
+                <div class="w-10 h-10 rounded-full bg-navy flex items-center justify-center shrink-0 shadow-sm" aria-hidden="true">
+                    <svg viewBox="0 0 36 36" class="w-6 h-6 text-white fill-current">
+                        <ellipse cx="11.5" cy="12" rx="2.6" ry="3.4" transform="rotate(-15 11.5 12)" />
+                        <ellipse cx="18" cy="9.8" rx="2.5" ry="3.4" />
+                        <ellipse cx="24.5" cy="12" rx="2.6" ry="3.4" transform="rotate(15 24.5 12)" />
+                        <path d="M18 15.5c-4.4 0-7.6 3.1-7.6 6.8 0 2.5 2.1 4.2 4.5 4.2 1.2 0 2.2-.5 3.1-.5.9 0 1.9.5 3.1.5 2.4 0 4.5-1.7 4.5-4.2 0-3.7-3.2-6.8-7.6-6.8z" />
+                    </svg>
+                </div>
+                <div class="truncate">
+                    <div class="flex items-center gap-2">
+                        <h1 class="text-base sm:text-lg font-bold text-navy tracking-tight truncate">Neko Japanese Hub</h1>
+                        <span class="hidden sm:inline-block text-[11px] font-semibold px-2 py-0.5 rounded-full bg-goldsoft text-gold border border-gold/30">
+                            JLPT N5 • 397
+                        </span>
+                    </div>
+                    <p class="text-xs text-slateink truncate">N5 Kanji Flashcards • ၁၁ ခန်း (No. 1 – No. 397)</p>
+                </div>
+            </div>
+
+            <!-- Reset Progress Action -->
+            <button
+                id="resetProgressBtn"
+                type="button"
+                class="px-3 py-1.5 rounded-xl text-xs font-medium border border-warmborder bg-cardwhite text-slateink hover:text-charcoal hover:border-navy/40 transition shrink-0 cursor-pointer"
+                title="Reset saved study progress"
+            >
+                Reset
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Study Container -->
+    <main class="flex-1 max-w-4xl w-full mx-auto px-4 py-5 space-y-4">
+        <!-- Chapter & Cumulative Deck Selector -->
+        <section class="bg-cardwhite border border-warmborder rounded-2xl p-3.5 sm:p-4 space-y-3 shadow-xs">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-xs font-semibold uppercase tracking-wider text-slateink">
+                    Chapters &amp; Cumulative Decks
+                </span>
+                <span id="deckRangeLabel" class="text-xs font-medium text-navy bg-cream px-2.5 py-1 rounded-lg border border-warmborder">
+                    Ch. 1 • No. 1–34
+                </span>
+            </div>
+
+            <!-- Individual Chapters (1 to 11) -->
+            <div id="chapterPills" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1" role="tablist" aria-label="Single chapters"></div>
+
+            <!-- Cumulative Sets (1+2 through All 1-397) -->
+            <div id="cumulativePills" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5" role="tablist" aria-label="Cumulative chapter sets"></div>
+
+            <!-- Quick Progression Flow Helper -->
+            <div class="pt-2 border-t border-warmborder/80 flex flex-wrap items-center justify-between gap-2 text-xs">
+                <span id="progressionHint" class="text-slateink">
+                    Next step: Continue to Chapter 2 or combined 1+2 review.
+                </span>
+                <div class="flex items-center gap-2">
+                    <button
+                        id="quickNextStepBtn"
+                        type="button"
+                        class="px-3 py-1 rounded-lg bg-navy text-white font-semibold hover:bg-navylight transition cursor-pointer"
+                    >
+                        Next Step →
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Search, Status Filter & Quiz Mode Controls -->
+        <section class="bg-cardwhite border border-warmborder rounded-2xl p-3.5 sm:p-4 space-y-3">
+            <div class="flex flex-col sm:flex-row gap-2.5">
+                <!-- Search Input -->
+                <div class="relative flex-1">
+                    <input
+                        id="searchInput"
+                        type="text"
+                        placeholder="Search by No., Kanji, Hiragana, or Myanmar meaning..."
+                        class="w-full px-3.5 py-2 pr-8 rounded-xl bg-cream border border-warmborder text-sm text-charcoal placeholder:text-slateink/70 focus:outline-none focus:border-navy"
+                    />
+                    <button
+                        id="clearSearchBtn"
+                        type="button"
+                        aria-label="Clear search"
+                        class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slateink hover:text-charcoal text-xs font-bold cursor-pointer"
+                    >
+                        ✕
+                    </button>
+                </div>
+
+                <!-- Quiz Mode Toggle -->
+                <button
+                    id="quizModeBtn"
+                    type="button"
+                    class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-warmborder bg-cream text-navy hover:border-navy transition shrink-0 cursor-pointer"
+                >
+                    Quiz Mode: OFF
+                </button>
+            </div>
+
+            <!-- Status Filters & Progress Summary -->
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+                <div id="statusFilterGroup" class="flex flex-wrap items-center gap-1.5">
+                    <button data-status="all" type="button" class="status-pill px-3 py-1 rounded-full text-xs font-semibold border transition cursor-pointer">All</button>
+                    <button data-status="unseen" type="button" class="status-pill px-3 py-1 rounded-full text-xs font-semibold border transition cursor-pointer">Unseen</button>
+                    <button data-status="review" type="button" class="status-pill px-3 py-1 rounded-full text-xs font-semibold border transition cursor-pointer">Need Review</button>
+                    <button data-status="mastered" type="button" class="status-pill px-3 py-1 rounded-full text-xs font-semibold border transition cursor-pointer">Mastered</button>
+                </div>
+
+                <div class="flex items-center gap-3 text-xs text-slateink">
+                    <span id="masteryCounter" class="font-medium text-navy">Mastered: 0 / 397</span>
+                    <span id="quizStatsBadge" class="hidden px-2.5 py-0.5 rounded-full bg-goldsoft text-gold font-semibold border border-gold/30">
+                        Quiz: 0/0 (0%)
+                    </span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Position Indicator Bar -->
+        <div class="flex items-center justify-between text-xs text-slateink px-1">
+            <span id="cardCounter" class="font-semibold text-charcoal">Card 1 of 34</span>
+            <span id="statusIndicator" class="px-2.5 py-0.5 rounded-full bg-cardwhite border border-warmborder font-medium">
+                Unseen
+            </span>
+        </div>
+
+        <!-- 3D Flashcard Stage -->
+        <section aria-label="Flashcard">
+            <div id="cardScene" class="flashcard-scene select-none">
+                <div id="flashcardInner" class="flashcard-inner">
+                    <!-- FRONT FACE: Strictly Kanji Only (+ Number & Status Badge) -->
+                    <div
+                        id="cardFront"
+                        role="button"
+                        tabindex="0"
+                        aria-label="Flashcard front showing Kanji. Click or press Space to flip."
+                        class="flashcard-face p-6 sm:p-8 flex flex-col justify-between cursor-pointer"
+                    >
+                        <div class="flex items-center justify-between gap-2">
+                            <span id="frontNoBadge" class="px-3 py-1 rounded-full text-xs font-bold bg-navy text-white">
+                                No. 1
+                            </span>
+                            <span id="frontStatusBadge" class="px-2.5 py-1 rounded-full text-xs font-semibold bg-cream text-slateink border border-warmborder">
+                                Unseen
+                            </span>
+                        </div>
+
+                        <div class="my-auto py-6 text-center">
+                            <div
+                                id="frontKanji"
+                                class="font-jp text-5xl sm:text-7xl font-bold text-charcoal tracking-wide leading-tight break-words"
+                            >
+                                山
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-between text-xs text-slateink border-t border-warmborder pt-3">
+                            <span>Kanji Front</span>
+                            <span class="font-semibold text-navy">Tap / Space to Flip →</span>
+                        </div>
+                    </div>
+
+                    <!-- BACK FACE: Strictly Japanese Pronunciation + Myanmar Meaning (No Repeated Kanji) -->
+                    <div
+                        id="cardBack"
+                        role="button"
+                        tabindex="0"
+                        aria-label="Flashcard back showing pronunciation and Myanmar meaning. Click or press Space to flip back."
+                        class="flashcard-face flashcard-back p-6 sm:p-8 flex flex-col justify-between cursor-pointer"
+                    >
+                        <div class="flex items-center justify-between gap-2">
+                            <span id="backNoBadge" class="px-3 py-1 rounded-full text-xs font-bold bg-gold text-white">
+                                No. 1
+                            </span>
+
+                            <button
+                                id="speakBtn"
+                                type="button"
+                                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-cream hover:bg-navy text-navy hover:text-white border border-warmborder text-xs font-semibold transition cursor-pointer"
+                                title="Listen to Japanese pronunciation"
+                            >
+                                <span>🔊</span>
+                                <span>Speak</span>
+                            </button>
+                        </div>
+
+                        <div class="my-auto py-5 text-center space-y-3">
+                            <div
+                                id="backReading"
+                                class="font-jp text-3xl sm:text-4xl font-bold text-navy tracking-wide"
+                            >
+                                やま
+                            </div>
+                            <div
+                                id="backMeaning"
+                                class="text-lg sm:text-2xl font-medium text-charcoal leading-relaxed"
+                            >
+                                တောင်
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-between text-xs text-slateink border-t border-warmborder pt-3">
+                            <span>Pronunciation &amp; Myanmar</span>
+                            <span class="font-semibold text-navy">← Front</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Empty Filter / Search State -->
+            <div id="emptyState" class="hidden bg-cardwhite border border-warmborder rounded-2xl p-10 text-center space-y-3">
+                <p class="text-base font-semibold text-navy">No matching flashcards found</p>
+                <p class="text-xs text-slateink">Try clearing your search filter or switching to another status/chapter.</p>
+                <button
+                    id="resetFiltersBtn"
+                    type="button"
+                    class="px-4 py-2 rounded-xl bg-navy text-white text-xs font-semibold hover:bg-navylight transition cursor-pointer"
+                >
+                    Show All in Deck
+                </button>
+            </div>
+        </section>
+
+        <!-- Quiz Self-Check Panel (Visible when Quiz Mode is active) -->
+        <section id="quizPanel" class="hidden bg-goldsoft/70 border border-gold/40 rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-3">
+            <div class="text-xs">
+                <span class="font-bold text-navy">Self-Check Recall:</span>
+                <span class="text-charcoal ml-1">Did you recall the reading &amp; meaning accurately?</span>
+            </div>
+            <div class="flex items-center gap-2">
+                <button
+                    id="quizMissedBtn"
+                    type="button"
+                    class="px-3.5 py-1.5 rounded-xl bg-cardwhite border border-warmborder text-charcoal hover:border-charcoal text-xs font-semibold transition cursor-pointer"
+                >
+                    Missed It
+                </button>
+                <button
+                    id="quizKnewBtn"
+                    type="button"
+                    class="px-3.5 py-1.5 rounded-xl bg-gold text-white hover:opacity-95 text-xs font-semibold transition cursor-pointer"
+                >
+                    Knew It
+                </button>
+            </div>
+        </section>
+
+        <!-- Primary Navigation & Mastery Controls -->
+        <section class="bg-cardwhite border border-warmborder rounded-2xl p-3.5 sm:p-4 space-y-3">
+            <div class="grid grid-cols-3 gap-2.5">
+                <button
+                    id="prevBtn"
+                    type="button"
+                    class="py-2.5 px-3 rounded-xl border border-warmborder bg-cream hover:border-navy text-charcoal font-semibold text-xs sm:text-sm transition cursor-pointer"
+                >
+                    ← Prev
+                </button>
+                <button
+                    id="shuffleBtn"
+                    type="button"
+                    class="py-2.5 px-3 rounded-xl bg-navy hover:bg-navylight text-white font-semibold text-xs sm:text-sm transition cursor-pointer"
+                >
+                    🔀 Shuffle
+                </button>
+                <button
+                    id="nextBtn"
+                    type="button"
+                    class="py-2.5 px-3 rounded-xl border border-warmborder bg-cream hover:border-navy text-charcoal font-semibold text-xs sm:text-sm transition cursor-pointer"
+                >
+                    Next →
+                </button>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2.5">
+                <button
+                    id="markReviewBtn"
+                    type="button"
+                    class="py-2.5 px-3 rounded-xl border border-warmborder bg-cream hover:border-navy text-charcoal font-semibold text-xs sm:text-sm transition cursor-pointer"
+                >
+                    Need Review (R)
+                </button>
+                <button
+                    id="markMasteredBtn"
+                    type="button"
+                    class="py-2.5 px-3 rounded-xl border border-gold/50 bg-goldsoft hover:bg-gold hover:text-white text-charcoal font-semibold text-xs sm:text-sm transition cursor-pointer"
+                >
+                    ★ Mastered (M)
+                </button>
+            </div>
+
+            <!-- Subtle Keyboard Shortcut Legend -->
+            <div class="pt-2 border-t border-warmborder/80 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slateink">
+                <span>Shortcuts: <strong class="text-charcoal">Space/Enter</strong> Flip • <strong class="text-charcoal">←/→</strong> Prev/Next • <strong class="text-charcoal">S</strong> Shuffle • <strong class="text-charcoal">M</strong> Mastered • <strong class="text-charcoal">R</strong> Review</span>
+                <span id="speechNotice" class="text-gold font-medium"></span>
+            </div>
+        </section>
+    </main>
+
+    <!-- Confirmation Modal for Reset Progress (Never using window.confirm) -->
+    <div id="resetModal" class="hidden fixed inset-0 z-50 bg-navy/40 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-cardwhite border border-warmborder rounded-2xl max-w-sm w-full p-5 space-y-4 shadow-xl">
+            <h2 class="text-base font-bold text-navy">Reset Study Progress?</h2>
+            <p class="text-xs text-slateink leading-relaxed">
+                This will clear all saved card statuses (Unseen, Need Review, Mastered), quiz accuracy stats, and current deck position.
+            </p>
+            <div class="flex items-center justify-end gap-2">
+                <button
+                    id="cancelResetBtn"
+                    type="button"
+                    class="px-4 py-2 rounded-xl border border-warmborder bg-cream text-xs font-semibold text-charcoal hover:border-navy transition cursor-pointer"
+                >
+                    Cancel
+                </button>
+                <button
+                    id="confirmResetBtn"
+                    type="button"
+                    class="px-4 py-2 rounded-xl bg-navy text-white text-xs font-semibold hover:bg-navylight transition cursor-pointer"
+                >
+                    Confirm Reset
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /* =====================================================================
+           1. COMPLETE N5 KANJI DATASET (No. 1 through No. 397)
+           ===================================================================== */
+        const rawKanjiData = [
+            { no: 1, kanji: "山", hiragana: "やま", meaning: "တောင်" },
+            { no: 2, kanji: "ふじ山", hiragana: "ふじやま", meaning: "ဖူဂျီတောင်" },
+            { no: 3, kanji: "登山", hiragana: "とざん", meaning: "တောင်တက်ခြင်း" },
+            { no: 4, kanji: "川", hiragana: "かわ", meaning: "မြစ်ချောင်း" },
+            { no: 5, kanji: "山川さん", hiragana: "やまかわさん", meaning: "Mr or Mrs Yamakawa" },
+            { no: 6, kanji: "インダス川", hiragana: "インダスかわ", meaning: "Indus (အိန္ဒုမြစ်)" },
+            { no: 7, kanji: "田", hiragana: "たんぼ", meaning: "လယ်ကွင်း" },
+            { no: 8, kanji: "山田さん", hiragana: "やまださん", meaning: "Mr or Mrs Yamada" },
+            { no: 9, kanji: "水田", hiragana: "すいでん", meaning: "ရေသွန်းလောင်းစိုက်လယ်ကွက်" },
+            { no: 10, kanji: "油田", hiragana: "ゆでん", meaning: "ရေနံတွင်း" },
+            { no: 11, kanji: "日", hiragana: "ひ", meaning: "နေ" },
+            { no: 12, kanji: "日曜日", hiragana: "にちようび", meaning: "တနင်္ဂနွေနေ့" },
+            { no: 13, kanji: "日本", hiragana: "にほん", meaning: "ဂျပန်" },
+            { no: 14, kanji: "休日", hiragana: "きゅうじつ", meaning: "ပိတ်ရက်" },
+            { no: 15, kanji: "月", hiragana: "つき", meaning: "လ (Moon / Month)" },
+            { no: 16, kanji: "月曜日", hiragana: "げつようび", meaning: "တနင်္လာနေ့" },
+            { no: 17, kanji: "一月", hiragana: "いちがつ", meaning: "ဇန်နဝါရီလ" },
+            { no: 18, kanji: "今月", hiragana: "こんげつ", meaning: "ဒီလ" },
+            { no: 19, kanji: "火", hiragana: "ひ", meaning: "မီး" },
+            { no: 20, kanji: "火曜日", hiragana: "かようび", meaning: "အင်္ဂါနေ့" },
+            { no: 21, kanji: "火山", hiragana: "かざん", meaning: "မီးတောင်" },
+            { no: 22, kanji: "火事", hiragana: "かじ", meaning: "မီးလောင်ခြင်း" },
+            { no: 23, kanji: "水", hiragana: "みず", meaning: "ရေ" },
+            { no: 24, kanji: "水曜日", hiragana: "すいようび", meaning: "ဗုဒ္ဓဟူးနေ့" },
+            { no: 25, kanji: "水田", hiragana: "すいでん", meaning: "ရေသွန်းလောင်းစိုက်လယ်ကွက်" },
+            { no: 26, kanji: "水道", hiragana: "すいどう", meaning: "ရေပိုက်" },
+            { no: 27, kanji: "木", hiragana: "き", meaning: "သစ်ပင်" },
+            { no: 28, kanji: "木曜日", hiragana: "もくようび", meaning: "ကြာသပတေးနေ့" },
+            { no: 29, kanji: "お金", hiragana: "おかね", meaning: "ပိုက်ဆံ" },
+            { no: 30, kanji: "金", hiragana: "きん", meaning: "ရွှေ / ငွေ" },
+            { no: 31, kanji: "金曜日", hiragana: "きんようび", meaning: "သောကြာနေ့" },
+            { no: 32, kanji: "土", hiragana: "つち", meaning: "မြေကြီး" },
+            { no: 33, kanji: "土曜日", hiragana: "どようび", meaning: "စနေနေ့" },
+            { no: 34, kanji: "土地", hiragana: "とち", meaning: "ကုန်းမြေ" },
+            { no: 35, kanji: "一つ", hiragana: "ひとつ", meaning: "တစ်ခု" },
+            { no: 36, kanji: "一月", hiragana: "いちがつ", meaning: "ဇန်နဝါရီလ" },
+            { no: 37, kanji: "一日", hiragana: "ついたち", meaning: "တစ်ရက်နေ့" },
+            { no: 38, kanji: "一日", hiragana: "いちにち", meaning: "တစ်ရက်" },
+            { no: 39, kanji: "二つ", hiragana: "ふたつ", meaning: "နှစ်ခု" },
+            { no: 40, kanji: "二月", hiragana: "にがつ", meaning: "ဖေဖော်ဝါရီလ" },
+            { no: 41, kanji: "二日", hiragana: "ふつか", meaning: "နှစ်ရက်နေ့" },
+            { no: 42, kanji: "二人", hiragana: "ふたり", meaning: "နှစ်ယောက်" },
+            { no: 43, kanji: "三つ", hiragana: "みっつ", meaning: "သုံးခု" },
+            { no: 44, kanji: "三月", hiragana: "さんがつ", meaning: "မတ်လ" },
+            { no: 45, kanji: "三日", hiragana: "みっか", meaning: "သုံးရက်နေ့" },
+            { no: 46, kanji: "三角", hiragana: "さんかく", meaning: "တြိဂံ" },
+            { no: 47, kanji: "四", hiragana: "よん", meaning: "လေး" },
+            { no: 48, kanji: "四つ", hiragana: "よっつ", meaning: "လေးခု" },
+            { no: 49, kanji: "四月", hiragana: "しがつ", meaning: "ဧပြီလ" },
+            { no: 50, kanji: "四日", hiragana: "よっか", meaning: "လေးရက်နေ့" },
+            { no: 51, kanji: "五つ", hiragana: "いつつ", meaning: "ငါးခု" },
+            { no: 52, kanji: "五月", hiragana: "ごがつ", meaning: "မေလ" },
+            { no: 53, kanji: "五日", hiragana: "いつか", meaning: "ငါးရက်နေ့" },
+            { no: 54, kanji: "五円", hiragana: "ごえん", meaning: "၅ ယန်း" },
+            { no: 55, kanji: "六つ", hiragana: "むっつ", meaning: "ခြောက်ခု" },
+            { no: 56, kanji: "六月", hiragana: "ろくがつ", meaning: "ဇွန်လ" },
+            { no: 57, kanji: "六日", hiragana: "むいか", meaning: "ခြောက်ရက်နေ့" },
+            { no: 58, kanji: "六本木", hiragana: "ろっぽんぎ", meaning: "ရိုပွန်ဂျီ (နေရာနာမည်)" },
+            { no: 59, kanji: "七", hiragana: "なな", meaning: "ခုနှစ်" },
+            { no: 60, kanji: "七つ", hiragana: "ななつ", meaning: "ခုနှစ်ခု" },
+            { no: 61, kanji: "七月", hiragana: "しちがつ", meaning: "ဇူလိုင်လ" },
+            { no: 62, kanji: "七日", hiragana: "なのか", meaning: "ခုနှစ်ရက်နေ့" },
+            { no: 63, kanji: "八つ", hiragana: "やっつ", meaning: "ရှစ်ခု" },
+            { no: 64, kanji: "八月", hiragana: "はちがつ", meaning: "ဩဂုတ်လ" },
+            { no: 65, kanji: "八日", hiragana: "ようか", meaning: "ရှစ်ရက်နေ့" },
+            { no: 66, kanji: "八百屋", hiragana: "やおや", meaning: "ဟင်းသီးဟင်းရွက်ဆိုင်" },
+            { no: 67, kanji: "九つ", hiragana: "ここのつ", meaning: "ကိုးခု" },
+            { no: 68, kanji: "九月", hiragana: "くがつ", meaning: "စက်တင်ဘာလ" },
+            { no: 69, kanji: "九日", hiragana: "ここのか", meaning: "ကိုးရက်နေ့" },
+            { no: 70, kanji: "九州", hiragana: "きゅうしゅう", meaning: "ကျူရှူးကျွန်း" },
+            { no: 71, kanji: "十", hiragana: "じゅう / とお", meaning: "တစ်ဆယ်" },
+            { no: 72, kanji: "十日", hiragana: "とおか", meaning: "ဆယ်ရက်နေ့" },
+            { no: 73, kanji: "十月", hiragana: "じゅうがつ", meaning: "အောက်တိုဘာလ" },
+            { no: 74, kanji: "十分な", hiragana: "じゅうぶんな", meaning: "လုံလောက်သော" },
+            { no: 75, kanji: "百", hiragana: "ひゃく", meaning: "တစ်ရာ" },
+            { no: 76, kanji: "三百", hiragana: "さんびゃく", meaning: "သုံးရာ" },
+            { no: 77, kanji: "六百", hiragana: "ろっぴゃく", meaning: "ခြောက်ရာ" },
+            { no: 78, kanji: "百科事典", hiragana: "ひゃっかじてん", meaning: "စွယ်စုံကျမ်း" },
+            { no: 79, kanji: "千", hiragana: "せん", meaning: "တစ်ထောင်" },
+            { no: 80, kanji: "二千", hiragana: "にせん", meaning: "နှစ်ထောင်" },
+            { no: 81, kanji: "三千", hiragana: "さんぜん", meaning: "သုံးထောင်" },
+            { no: 82, kanji: "千葉県", hiragana: "ちばけん", meaning: "ချီဘာခရိုင်" },
+            { no: 83, kanji: "万", hiragana: "まん", meaning: "သောင်း" },
+            { no: 84, kanji: "一万", hiragana: "いちまん", meaning: "တစ်သောင်း" },
+            { no: 85, kanji: "万国", hiragana: "ばんこく", meaning: "နိုင်ငံတကာ" },
+            { no: 86, kanji: "万年筆", hiragana: "まんねんひつ", meaning: "ဖောင်တိန်" },
+            { no: 87, kanji: "円", hiragana: "えん", meaning: "ယန်းငွေ" },
+            { no: 88, kanji: "四万円", hiragana: "よんまんえん", meaning: "ယန်းလေးသောင်း" },
+            { no: 89, kanji: "円高", hiragana: "えんだか", meaning: "ယန်းဈေးကြီးခြင်း" },
+            { no: 90, kanji: "年", hiragana: "とし", meaning: "နှစ် / အသက်" },
+            { no: 91, kanji: "二千年", hiragana: "にせんねん", meaning: "ခုနှစ် ၂၀၀၀" },
+            { no: 92, kanji: "来年", hiragana: "らいねん", meaning: "နောက်နှစ်" },
+            { no: 93, kanji: "年金", hiragana: "ねんきん", meaning: "ပင်စင်စာလစာ" },
+            { no: 94, kanji: "上", hiragana: "うえ", meaning: "အပေါ်" },
+            { no: 95, kanji: "上がる", hiragana: "あがる", meaning: "မြင့်တက်သည်" },
+            { no: 96, kanji: "水上スキー", hiragana: "すいじょうスキー", meaning: "ရေပြင်စကိတ်" },
+            { no: 97, kanji: "上着", hiragana: "うわぎ", meaning: "အပေါ်ထပ်အင်္ကျီ" },
+            { no: 98, kanji: "下", hiragana: "した", meaning: "အောက်" },
+            { no: 99, kanji: "下がる", hiragana: "さがる", meaning: "ဆင်းကျသည်" },
+            { no: 100, kanji: "上下", hiragana: "じょうげ", meaning: "အပေါ်အောက်" },
+            { no: 101, kanji: "地下鉄", hiragana: "ちかてつ", meaning: "မြေအောက်ရထား" },
+            { no: 102, kanji: "中", hiragana: "なか", meaning: "အတွင်း" },
+            { no: 103, kanji: "一日中", hiragana: "いちにちじゅう", meaning: "တစ်နေကုန်" },
+            { no: 104, kanji: "中学", hiragana: "ちゅうがく", meaning: "အလယ်တန်းကျောင်း" },
+            { no: 105, kanji: "中心", hiragana: "ちゅうしん", meaning: "အလယ်ဗဟို" },
+            { no: 106, kanji: "半年", hiragana: "はんとし", meaning: "နှစ်ဝက်" },
+            { no: 107, kanji: "半分", hiragana: "はんぶん", meaning: "တစ်ဝက်" },
+            { no: 108, kanji: "四時半", hiragana: "よじはん", meaning: "လေးနာရီခွဲ" },
+            { no: 109, kanji: "半日", hiragana: "はんにち", meaning: "တဝက်တစ်ပျက်နေ့" },
+            { no: 110, kanji: "分ける", hiragana: "わける", meaning: "ခွဲသည်" },
+            { no: 111, kanji: "分かる", hiragana: "わかる", meaning: "နားလည်သည်။" },
+            { no: 112, kanji: "十分", hiragana: "じゅっぷん", meaning: "ဆယ်မိနစ်" },
+            { no: 113, kanji: "十分", hiragana: "じゅうぶん", meaning: "လုံလောက်သော" },
+            { no: 114, kanji: "人", hiragana: "ひと", meaning: "လူ" },
+            { no: 115, kanji: "一人", hiragana: "ひとり", meaning: "တစ်ယောက်" },
+            { no: 116, kanji: "三人", hiragana: "さんにん", meaning: "သုံးယောက်" },
+            { no: 117, kanji: "日本人", hiragana: "にほんじん", meaning: "ဂျပန်လူမျိုး" },
+            { no: 118, kanji: "子ども", hiragana: "こども", meaning: "ကလေး" },
+            { no: 119, kanji: "女子", hiragana: "じょし", meaning: "မိန်းကလေး" },
+            { no: 120, kanji: "親子", hiragana: "おやこ", meaning: "မိဘနှင့်ကလေး" },
+            { no: 121, kanji: "調子", hiragana: "ちょうし", meaning: "အခြေအနေ" },
+            { no: 122, kanji: "女の人", hiragana: "おんなのひと", meaning: "အမျိုးသမီး" },
+            { no: 123, kanji: "女の子", hiragana: "おんなのこ", meaning: "မိန်းကလေး" },
+            { no: 124, kanji: "女性", hiragana: "じょせい", meaning: "အမျိုးသမီး" },
+            { no: 125, kanji: "男の子", hiragana: "おとこのこ", meaning: "ယောက်ျားလေး" },
+            { no: 126, kanji: "男女", hiragana: "だんじょ", meaning: "ကျား၊ မ" },
+            { no: 127, kanji: "長男", hiragana: "ちょうなん", meaning: "သားအကြီး" },
+            { no: 128, kanji: "男性", hiragana: "だんせい", meaning: "အမျိုးသား" },
+            { no: 129, kanji: "目", hiragana: "め", meaning: "မျက်လုံး" },
+            { no: 130, kanji: "一日目", hiragana: "いちにちめ", meaning: "ပထမနေ့" },
+            { no: 131, kanji: "目薬", hiragana: "めぐすり", meaning: "မျက်စဉ်းဆေး" },
+            { no: 132, kanji: "目的", hiragana: "もくてき", meaning: "ရည်ရွယ်ချက်" },
+            { no: 133, kanji: "口", hiragana: "くち", meaning: "ပါးစပ်" },
+            { no: 134, kanji: "入口", hiragana: "いりぐち", meaning: "ဝင်ပေါက်" },
+            { no: 135, kanji: "人口", hiragana: "じんこう", meaning: "လူဦးရေ" },
+            { no: 136, kanji: "非常口", hiragana: "ひじょうぐち", meaning: "အရေးပေါ်ထွက်ပေါက်" },
+            { no: 137, kanji: "耳", hiragana: "みみ", meaning: "နား" },
+            { no: 138, kanji: "耳鼻科", hiragana: "じびか", meaning: "နား၊ နှာခေါင်းဌာန" },
+            { no: 139, kanji: "手", hiragana: "て", meaning: "လက်" },
+            { no: 140, kanji: "上手な", hiragana: "じょうずな", meaning: "တော်သော" },
+            { no: 141, kanji: "下手な", hiragana: "へたな", meaning: "ညံ့သော" },
+            { no: 142, kanji: "手紙", hiragana: "てがみ", meaning: "စာ" },
+            { no: 143, kanji: "足", hiragana: "あし", meaning: "ခြေထောက်" },
+            { no: 144, kanji: "一足", hiragana: "いっそく", meaning: "တစ်စုံ (ဖိနပ်)" },
+            { no: 145, kanji: "足りる", hiragana: "たりる", meaning: "လုံလောက်သည်" },
+            { no: 146, kanji: "遠足", hiragana: "えんそく", meaning: "ပျော်ပွဲစားခရီး" },
+            { no: 147, kanji: "力", hiragana: "ちから", meaning: "အင်အား" },
+            { no: 148, kanji: "水力", hiragana: "すいりょく", meaning: "ရေအား" },
+            { no: 149, kanji: "体力", hiragana: "たいりょく", meaning: "ခန္ဓာကိုယ်ခွန်အား" },
+            { no: 150, kanji: "父", hiragana: "ちち", meaning: "အဖေ (မိမိ)" },
+            { no: 151, kanji: "お父さん", hiragana: "おとうさん", meaning: "အဖေ (သူတစ်ပါး)" },
+            { no: 152, kanji: "父親", hiragana: "ちちおや", meaning: "ဖခင်" },
+            { no: 153, kanji: "母", hiragana: "はは", meaning: "အမေ (မိမိ)" },
+            { no: 154, kanji: "お母さん", hiragana: "おかあさん", meaning: "အမေ (သူတစ်ပါး)" },
+            { no: 155, kanji: "父母", hiragana: "ふぼ", meaning: "မိဘ" },
+            { no: 156, kanji: "母国", hiragana: "ぼこく", meaning: "အမိနိုင်ငံ" },
+            { no: 157, kanji: "先", hiragana: "さき", meaning: "အနာဂတ် / အရင်" },
+            { no: 158, kanji: "先月", hiragana: "せんげつ", meaning: "ပြီးခဲ့သောလ" },
+            { no: 159, kanji: "先輩", hiragana: "せんぱい", meaning: "စီနီယာ" },
+            { no: 160, kanji: "生まれる", hiragana: "うまれる", meaning: "မွေးဖွားသည်။" },
+            { no: 161, kanji: "先生", hiragana: "せんせい", meaning: "ဆရာ" },
+            { no: 162, kanji: "生きる", hiragana: "いきる", meaning: "ရှင်သန်သည်" },
+            { no: 163, kanji: "生活", hiragana: "せいかつ", meaning: "လူနေမှုဘဝ" },
+            { no: 164, kanji: "学生", hiragana: "がくせい", meaning: "ကျောင်းသား" },
+            { no: 165, kanji: "大学", hiragana: "だいがく", meaning: "တက္ကသိုလ်" },
+            { no: 166, kanji: "科学", hiragana: "かがく", meaning: "သိပ္ပံပညာ" },
+            { no: 167, kanji: "留学する", hiragana: "りゅうがくする", meaning: "နိုင်ငံခြားမှာပညာသင်သည်" },
+            { no: 168, kanji: "学校", hiragana: "がっこう", meaning: "ကျောင်း" },
+            { no: 169, kanji: "校長", hiragana: "こうちょう", meaning: "ကျောင်းအုပ်ကြီး" },
+            { no: 170, kanji: "小学校", hiragana: "しょうがっこう", meaning: "မူလတန်းကျောင်း" },
+            { no: 171, kanji: "母校", hiragana: "ぼこう", meaning: "အမိကျောင်း" },
+            { no: 172, kanji: "友達", hiragana: "ともだち", meaning: "သူငယ်ချင်း" },
+            { no: 173, kanji: "友人", hiragana: "ゆうじん", meaning: "သူငယ်ချင်း" },
+            { no: 174, kanji: "親友", hiragana: "しんゆう", meaning: "အရင်းနှီးဆုံးသူငယ်ချင်း" },
+            { no: 175, kanji: "本", hiragana: "ほん", meaning: "စာအုပ်" },
+            { no: 176, kanji: "日本", hiragana: "にほん", meaning: "ဂျပန်" },
+            { no: 177, kanji: "本屋", hiragana: "ほんや", meaning: "စာအုပ်ဆိုင်" },
+            { no: 178, kanji: "山本さん", hiragana: "やまもとさん", meaning: "Mr or Ms Yamamoto" },
+            { no: 179, kanji: "毎日", hiragana: "まいにち", meaning: "နေ့တိုင်း" },
+            { no: 180, kanji: "毎月", hiragana: "まいげつ", meaning: "လတိုင်း" },
+            { no: 181, kanji: "毎年", hiragana: "まいとし", meaning: "နှစ်တိုင်း" },
+            { no: 182, kanji: "毎朝", hiragana: "まいあさ", meaning: "မနက်တိုင်း" },
+            { no: 183, kanji: "何", hiragana: "なに", meaning: "ဘာလဲ" },
+            { no: 184, kanji: "何月", hiragana: "なんがつ", meaning: "ဘာလလဲ" },
+            { no: 185, kanji: "何人", hiragana: "なんにん", meaning: "ဘယ်နှစ်ယောက်လဲ" },
+            { no: 186, kanji: "何時", hiragana: "なんじ", meaning: "ဘယ်နှနာရီလဲ" },
+            { no: 187, kanji: "前", hiragana: "まえ", meaning: "အရှေ့ / ရှေ့" },
+            { no: 188, kanji: "三日前", hiragana: "みっかまえ", meaning: "လွန်ခဲ့သော ၃ ရက်" },
+            { no: 189, kanji: "名前", hiragana: "なまえ", meaning: "နာမည်" },
+            { no: 190, kanji: "前半", hiragana: "ぜんはん", meaning: "ပထမပိုင်း" },
+            { no: 191, kanji: "後", hiragana: "あと", meaning: "နောက်" },
+            { no: 192, kanji: "後ろ", hiragana: "うしろ", meaning: "အနောက်" },
+            { no: 193, kanji: "前後", hiragana: "ぜんご", meaning: "အရှေ့အနောက်" },
+            { no: 194, kanji: "最後", hiragana: "さいご", meaning: "နောက်ဆုံး" },
+            { no: 195, kanji: "外", hiragana: "そと", meaning: "အပြင်" },
+            { no: 196, kanji: "外国", hiragana: "がいこく", meaning: "နိုင်ငံခြား" },
+            { no: 197, kanji: "左", hiragana: "ひだり", meaning: "ဘယ်ဘက်" },
+            { no: 198, kanji: "左手", hiragana: "ひだりて", meaning: "ဘယ်လက်" },
+            { no: 199, kanji: "左側", hiragana: "ひだりがわ", meaning: "ဘယ်ဘက်ခြမ်း" },
+            { no: 200, kanji: "右", hiragana: "みぎ", meaning: "ညာဘက်" },
+            { no: 201, kanji: "右手", hiragana: "みぎて", meaning: "ညာလက်" },
+            { no: 202, kanji: "左右", hiragana: "さゆう", meaning: "ဘယ်ညာ" },
+            { no: 203, kanji: "右側", hiragana: "みぎがわ", meaning: "ညာဘက်ခြမ်း" },
+            { no: 204, kanji: "東", hiragana: "ひがし", meaning: "အရှေ့" },
+            { no: 205, kanji: "東口", hiragana: "ひがしぐち", meaning: "အရှေ့ဖက်အပေါက်" },
+            { no: 206, kanji: "東京", hiragana: "とうきょう", meaning: "တိုကျို" },
+            { no: 207, kanji: "東洋", hiragana: "とうよう", meaning: "အရှေ့တိုင်း" },
+            { no: 208, kanji: "西", hiragana: "にし", meaning: "အနောက်" },
+            { no: 209, kanji: "西口", hiragana: "にしぐち", meaning: "အနောက်ဖက်အပေါက်" },
+            { no: 210, kanji: "東西", hiragana: "とうざい", meaning: "အရှေ့အနောက်" },
+            { no: 211, kanji: "西洋", hiragana: "せいよう", meaning: "အနောက်တိုင်း" },
+            { no: 212, kanji: "南", hiragana: "みなみ", meaning: "တောင်ဘက်" },
+            { no: 213, kanji: "南口", hiragana: "みなみぐち", meaning: "တောင်ဘက်အပေါက်" },
+            { no: 214, kanji: "東南アジア", hiragana: "とうなんアジア", meaning: "အရှေ့တောင်အာရှ" },
+            { no: 215, kanji: "南極", hiragana: "なんきょく", meaning: "တောင်ဝင်ရိုးတန်း" },
+            { no: 216, kanji: "北", hiragana: "きた", meaning: "မြောက်ဖက်" },
+            { no: 217, kanji: "北口", hiragana: "きたぐち", meaning: "မြောက်ဖက်အပေါက်" },
+            { no: 218, kanji: "南北", hiragana: "なんぼく", meaning: "တောင်မြောက်" },
+            { no: 219, kanji: "北海道", hiragana: "ほっかいどう", meaning: "ဟော့ကိုင်းဒိုးဒေသ" },
+            { no: 220, kanji: "名前", hiragana: "なまえ", meaning: "နာမည်" },
+            { no: 221, kanji: "十名", hiragana: "じゅうめい", meaning: "လူ ၁၀ ဦး" },
+            { no: 222, kanji: "有名な", hiragana: "ゆうめいな", meaning: "ကျော်ကြားသော" },
+            { no: 223, kanji: "人名", hiragana: "じんめい", meaning: "လူနာမည်" },
+            { no: 224, kanji: "牛", hiragana: "うし", meaning: "နွား" },
+            { no: 225, kanji: "水牛", hiragana: "すいぎゅう", meaning: "ကျွဲ" },
+            { no: 226, kanji: "牛肉", hiragana: "ぎゅうにく", meaning: "အမဲသား" },
+            { no: 227, kanji: "牛乳", hiragana: "ぎゅうにゅう", meaning: "နွားနို့" },
+            { no: 228, kanji: "馬", hiragana: "うま", meaning: "မြင်း" },
+            { no: 229, kanji: "馬車", hiragana: "ばしゃ", meaning: "မြင်းလှည်း" },
+            { no: 230, kanji: "トロイの木馬", hiragana: "トロイのもくば", meaning: "ထရိုင်းနန်း သစ်သားမြင်းရုပ်" },
+            { no: 231, kanji: "貝がら", hiragana: "かいがら", meaning: "ခရုခွံ" },
+            { no: 232, kanji: "乗馬", hiragana: "じょうば", meaning: "မြင်းစီးခြင်း" },
+            { no: 233, kanji: "魚", hiragana: "さかな", meaning: "ငါး" },
+            { no: 234, kanji: "金魚", hiragana: "きんぎょ", meaning: "ရွှေငါး" },
+            { no: 235, kanji: "人魚", hiragana: "にんぎょ", meaning: "ရေသူမ" },
+            { no: 236, kanji: "貝", hiragana: "かい", meaning: "ခရု" },
+            { no: 237, kanji: "雨", hiragana: "あめ", meaning: "မိုး" },
+            { no: 238, kanji: "大雨", hiragana: "おおあめ", meaning: "မိုးကြီးခြင်း" },
+            { no: 239, kanji: "雨季", hiragana: "うき", meaning: "မိုးရာသီ" },
+            { no: 240, kanji: "空", hiragana: "そら", meaning: "ကောင်းကင်" },
+            { no: 241, kanji: "天気", hiragana: "てんき", meaning: "ရာသီဥတု" },
+            { no: 242, kanji: "天国", hiragana: "てんごく", meaning: "ကောင်းကင်ဘုံ" },
+            { no: 243, kanji: "天気", hiragana: "てんき", meaning: "ရာသီဥတု" },
+            { no: 244, kanji: "人気", hiragana: "にんき", meaning: "လူသိများခြင်း / ရေပန်းစားခြင်း" },
+            { no: 245, kanji: "気をつける", hiragana: "きをつける", meaning: "ဂရုစိုက်ခြင်း" },
+            { no: 246, kanji: "気持ち", hiragana: "きもち", meaning: "စိတ်ခံစားမှု" },
+            { no: 247, kanji: "車", hiragana: "くるま", meaning: "ကား" },
+            { no: 248, kanji: "電車", hiragana: "でんしゃ", meaning: "ရထား" },
+            { no: 249, kanji: "自動車", hiragana: "じどうしゃ", meaning: "မော်တော်ကား" },
+            { no: 250, kanji: "門", hiragana: "もん", meaning: "ဂိတ်ပေါက်" },
+            { no: 251, kanji: "正門", hiragana: "せいもん", meaning: "အဓိကဝင်ပေါက်" },
+            { no: 252, kanji: "専門", hiragana: "せんもん", meaning: "အထူးပြုမေဂျာ" },
+            { no: 253, kanji: "午前", hiragana: "ごぜん", meaning: "မနက်ပိုင်း" },
+            { no: 254, kanji: "午後", hiragana: "ごご", meaning: "ညနေပိုင်း" },
+            { no: 255, kanji: "大きい", hiragana: "おおきい", meaning: "ကြီးသော" },
+            { no: 256, kanji: "大学", hiragana: "だいがく", meaning: "တက္ကသိုလ်" },
+            { no: 257, kanji: "アジア大会", hiragana: "アジアたいかい", meaning: "အာရှပြိုင်ပွဲများ" },
+            { no: 258, kanji: "大人", hiragana: "おとな", meaning: "လူကြီး" },
+            { no: 259, kanji: "小さい", hiragana: "ちいさい", meaning: "သေးသော" },
+            { no: 260, kanji: "小川", hiragana: "おがわ", meaning: "မြစ်ငယ်" },
+            { no: 261, kanji: "小学校", hiragana: "しょうがっこう", meaning: "မူလတန်းကျောင်း" },
+            { no: 262, kanji: "子犬", hiragana: "こいぬ", meaning: "ခွေးလေး" },
+            { no: 263, kanji: "高い", hiragana: "たかい", meaning: "ဈေးကြီးသော / မြင့်သော" },
+            { no: 264, kanji: "高校生", hiragana: "こうこうせい", meaning: "အထက်တန်းကျောင်းသား" },
+            { no: 265, kanji: "円高", hiragana: "えんだか", meaning: "ယန်းဈေးကြီးခြင်း" },
+            { no: 266, kanji: "安い", hiragana: "やすい", meaning: "ဈေးပေါသော" },
+            { no: 267, kanji: "安心する", hiragana: "あんしんする", meaning: "စိတ်သက်သာရာရသည်" },
+            { no: 268, kanji: "安全", hiragana: "あんぜん", meaning: "လုံခြုံစိတ်ချသော" },
+            { no: 269, kanji: "新しい", hiragana: "あたらしい", meaning: "သစ်သော" },
+            { no: 270, kanji: "新聞", hiragana: "しんぶん", meaning: "သတင်းစာ" },
+            { no: 271, kanji: "新人", hiragana: "しんじん", meaning: "လူသစ်" },
+            { no: 272, kanji: "新年", hiragana: "しんねん", meaning: "နှစ်သစ်" },
+            { no: 273, kanji: "古い", hiragana: "ふるい", meaning: "ဟောင်းသော" },
+            { no: 274, kanji: "中古車", hiragana: "ちゅうこしゃ", meaning: "အသုံးပြုထားသောကား (ဒုတိယလက်)" },
+            { no: 275, kanji: "長い", hiragana: "ながい", meaning: "ရှည်လျားသော" },
+            { no: 276, kanji: "社長", hiragana: "しゃちょう", meaning: "ကုမ္ပဏီဥက္ကဋ္ဌ / မန်နေဂျာဒါရိုက်တာ" },
+            { no: 277, kanji: "学長", hiragana: "がくちょう", meaning: "ပါမောက္ခချုပ်" },
+            { no: 278, kanji: "校長", hiragana: "こうちょう", meaning: "ကျောင်းအုပ်" },
+            { no: 279, kanji: "多い", hiragana: "おおい", meaning: "များသော" },
+            { no: 280, kanji: "多少", hiragana: "たしょう", meaning: "အနည်းအများ" },
+            { no: 281, kanji: "多数決", hiragana: "たすうけつ", meaning: "လူအများဆုံးဖြတ်ချက်" },
+            { no: 282, kanji: "少ない", hiragana: "すくない", meaning: "နည်းသော" },
+            { no: 283, kanji: "少し", hiragana: "すこし", meaning: "အနည်းငယ်" },
+            { no: 284, kanji: "少年", hiragana: "しょうねん", meaning: "ကောင်လေး" },
+            { no: 285, kanji: "少女", hiragana: "しょうじょ", meaning: "ကောင်မလေး" },
+            { no: 286, kanji: "早い", hiragana: "はやい", meaning: "မြန်သော / စောသော" },
+            { no: 287, kanji: "早朝", hiragana: "そうちょう", meaning: "မနက်စောစော" },
+            { no: 288, kanji: "早送り", hiragana: "はやおくり", meaning: "အမြန်ကျော်ခြင်း" },
+            { no: 289, kanji: "行く", hiragana: "いく", meaning: "သွားသည်" },
+            { no: 290, kanji: "行き方", hiragana: "いきかた", meaning: "သွားပုံသွားနည်း" },
+            { no: 291, kanji: "銀行", hiragana: "ぎんこう", meaning: "ဘဏ်" },
+            { no: 292, kanji: "三行目", hiragana: "さんぎょうめ", meaning: "သုံးလိုင်းမြောက်" },
+            { no: 293, kanji: "来る", hiragana: "くる", meaning: "လာသည်။" },
+            { no: 294, kanji: "来年", hiragana: "らいねん", meaning: "နောက်နှစ်" },
+            { no: 295, kanji: "来週", hiragana: "らいしゅう", meaning: "နောက်တစ်ပတ်" },
+            { no: 296, kanji: "将来", hiragana: "しょうらい", meaning: "အနာဂတ်" },
+            { no: 297, kanji: "食べる", hiragana: "たべる", meaning: "စားသည်" },
+            { no: 298, kanji: "外食する", hiragana: "がいしょくする", meaning: "အပြင်မှာစားသည်။" },
+            { no: 299, kanji: "食料品", hiragana: "しょくりょうひん", meaning: "စားသောက်ကုန်ပစ္စည်း" },
+            { no: 300, kanji: "食堂", hiragana: "しょくどう", meaning: "စားသောက်ခန်း" },
+            { no: 301, kanji: "見る", hiragana: "みる", meaning: "ကြည့်သည်။" },
+            { no: 302, kanji: "見せる", hiragana: "みせる", meaning: "ပြသည်" },
+            { no: 303, kanji: "見学する", hiragana: "けんがくする", meaning: "လေ့လာသည်" },
+            { no: 304, kanji: "意見", hiragana: "いけん", meaning: "ထင်မြင်ချက်" },
+            { no: 305, kanji: "入る", hiragana: "はいる", meaning: "ဝင်သည်။" },
+            { no: 306, kanji: "入れる", hiragana: "いれる", meaning: "ထည့်သည်။" },
+            { no: 307, kanji: "入口", hiragana: "いりぐち", meaning: "ဝင်ပေါက်" },
+            { no: 308, kanji: "入学する", hiragana: "にゅうがくする", meaning: "ကျောင်းစဝင်သည်" },
+            { no: 309, kanji: "出る", hiragana: "でる", meaning: "ထွက်သည်။" },
+            { no: 310, kanji: "出す", hiragana: "だす", meaning: "ထုတ်သည်။" },
+            { no: 311, kanji: "出口", hiragana: "でぐち", meaning: "ထွက်ပေါက်" },
+            { no: 312, kanji: "出席する", hiragana: "しゅっせきする", meaning: "တက်ရောက်သည်" },
+            { no: 313, kanji: "立つ", hiragana: "たつ", meaning: "မတ်တပ်ရပ်သည်။" },
+            { no: 314, kanji: "立食パーティー", hiragana: "りっしょくパーティー", meaning: "မတ်တပ်ရပ်စားသောက်ပွဲ" },
+            { no: 315, kanji: "国立大学", hiragana: "こくりつだいがく", meaning: "အစိုးရတက္ကသိုလ်" },
+            { no: 316, kanji: "書く", hiragana: "かく", meaning: "ရေးသည်" },
+            { no: 317, kanji: "読書", hiragana: "どくしょ", meaning: "စာဖတ်ခြင်း" },
+            { no: 318, kanji: "下書き", hiragana: "したがき", meaning: "အကြမ်းရေးခြင်း" },
+            { no: 319, kanji: "辞書", hiragana: "じしょ", meaning: "အဘိဓာန်" },
+            { no: 320, kanji: "言う", hiragana: "いう", meaning: "ပြောသည်။" },
+            { no: 321, kanji: "言語", hiragana: "げんご", meaning: "ဘာသာစကား" },
+            { no: 322, kanji: "伝言", hiragana: "でんごん", meaning: "တစ်ဆင့်စကား" },
+            { no: 323, kanji: "飲む", hiragana: "のむ", meaning: "သောက်သည်။" },
+            { no: 324, kanji: "飲み物", hiragana: "のみもの", meaning: "သောက်စရာ" },
+            { no: 325, kanji: "飲食店", hiragana: "いんしょくてん", meaning: "စားသောက်ဆိုင်" },
+            { no: 326, kanji: "話す", hiragana: "はなす", meaning: "စကားပြောသည်" },
+            { no: 327, kanji: "話", hiragana: "はなし", meaning: "ပုံပြင် / စကား" },
+            { no: 328, kanji: "電話", hiragana: "でんわ", meaning: "ဖုန်း" },
+            { no: 329, kanji: "会話", hiragana: "かいわ", meaning: "စကားပြော" },
+            { no: 330, kanji: "読む", hiragana: "よむ", meaning: "ဖတ်သည်" },
+            { no: 331, kanji: "読書", hiragana: "どくしょ", meaning: "စာဖတ်ခြင်း" },
+            { no: 332, kanji: "日本語", hiragana: "にほんご", meaning: "ဂျပန်ဘာသာ" },
+            { no: 333, kanji: "中国語", hiragana: "ちゅうごくご", meaning: "တရုတ်ဘာသာ" },
+            { no: 334, kanji: "外国語", hiragana: "がいこくご", meaning: "နိုင်ငံခြားဘာသာ" },
+            { no: 335, kanji: "間", hiragana: "あいだ", meaning: "ကြား" },
+            { no: 336, kanji: "時間", hiragana: "じかん", meaning: "အချိန်" },
+            { no: 337, kanji: "一年間", hiragana: "いちねんかん", meaning: "တစ်နှစ်အကြာ" },
+            { no: 338, kanji: "間に合う", hiragana: "まにあう", meaning: "အချိန်မီသည်" },
+            { no: 339, kanji: "聞く", hiragana: "きく", meaning: "နားထောင်သည် / မေးသည်" },
+            { no: 340, kanji: "聞こえる", hiragana: "きこえる", meaning: "ကြားရသည်" },
+            { no: 341, kanji: "新聞", hiragana: "しんぶん", meaning: "သတင်းစာ" },
+            { no: 342, kanji: "買う", hiragana: "かう", meaning: "ဝယ်သည်" },
+            { no: 343, kanji: "買い物する", hiragana: "かいものする", meaning: "ဈေးဝယ်ထွက်သည်" },
+            { no: 344, kanji: "売買する", hiragana: "ばいばいする", meaning: "အရောင်းအဝယ်လုပ်သည်" },
+            { no: 345, kanji: "休む", hiragana: "やすむ", meaning: "အနားယူသည်" },
+            { no: 346, kanji: "休み", hiragana: "やすみ", meaning: "အားလပ်ရက်" },
+            { no: 347, kanji: "休日", hiragana: "きゅうじつ", meaning: "ပိတ်ရက်" },
+            { no: 348, kanji: "夏休み", hiragana: "なつやすみ", meaning: "နွေရာသီအားလပ်ရက်" },
+            { no: 349, kanji: "時", hiragana: "とき", meaning: "အချိန်" },
+            { no: 350, kanji: "四時", hiragana: "よじ", meaning: "လေးနာရီ" },
+            { no: 351, kanji: "一時間", hiragana: "いちじかん", meaning: "တစ်နာရီအကြာ" },
+            { no: 352, kanji: "時計", hiragana: "とけい", meaning: "နာရီ" },
+            { no: 353, kanji: "一週間", hiragana: "いっしゅうかん", meaning: "တစ်ပတ်အကြာ" },
+            { no: 354, kanji: "来週", hiragana: "らいしゅう", meaning: "နောက်တစ်ပတ်" },
+            { no: 355, kanji: "先週", hiragana: "せんしゅう", meaning: "ပြီးခဲ့တဲ့တစ်ပတ်" },
+            { no: 356, kanji: "今週", hiragana: "こんしゅう", meaning: "ဒီတစ်ပတ်" },
+            { no: 357, kanji: "道", hiragana: "みち", meaning: "လမ်း" },
+            { no: 358, kanji: "車道", hiragana: "しゃどう", meaning: "ကားလမ်း" },
+            { no: 359, kanji: "水道", hiragana: "すいどう", meaning: "ရေပိုက်" },
+            { no: 360, kanji: "書道", hiragana: "しょどう", meaning: "လက်ရေးလှပညာ" },
+            { no: 361, kanji: "今", hiragana: "いま", meaning: "ယခု" },
+            { no: 362, kanji: "今日", hiragana: "きょう", meaning: "ဒီနေ့" },
+            { no: 363, kanji: "今年", hiragana: "ことし", meaning: "ဒီနှစ်" },
+            { no: 364, kanji: "今朝", hiragana: "けさ", meaning: "ဒီမနက်" },
+            { no: 365, kanji: "会う", hiragana: "あう", meaning: "တွေ့ဆုံသည်" },
+            { no: 366, kanji: "会社", hiragana: "かいしゃ", meaning: "ကုမ္ပဏီ" },
+            { no: 367, kanji: "社会", hiragana: "しゃかい", meaning: "လူ့အဖွဲ့အစည်း" },
+            { no: 368, kanji: "会議", hiragana: "かいぎ", meaning: "အစည်းအဝေး" },
+            { no: 369, kanji: "社員", hiragana: "しゃいん", meaning: "ကုမ္ပဏီဝန်ထမ်း" },
+            { no: 370, kanji: "神社", hiragana: "じんじゃ", meaning: "နတ်ကွန်း / ဘုရားကျောင်း" },
+            { no: 371, kanji: "店", hiragana: "みせ", meaning: "ဆိုင်" },
+            { no: 372, kanji: "店員", hiragana: "てんいん", meaning: "ဆိုင်ဝန်ထမ်း" },
+            { no: 373, kanji: "喫茶店", hiragana: "きっさてん", meaning: "ကော်ဖီဆိုင်" },
+            { no: 374, kanji: "書店", hiragana: "しょてん", meaning: "စာအုပ်ဆိုင်" },
+            { no: 375, kanji: "駅", hiragana: "えき", meaning: "ဘူတာရုံ" },
+            { no: 376, kanji: "駅前", hiragana: "えきまえ", meaning: "ဘူတာရှေ့" },
+            { no: 377, kanji: "駅員", hiragana: "えきいん", meaning: "ဘူတာရုံဝန်ထမ်း" },
+            { no: 378, kanji: "東京駅", hiragana: "とうきょうえき", meaning: "တိုကျိုဘူတာ" },
+            { no: 379, kanji: "花", hiragana: "はな", meaning: "ပန်း" },
+            { no: 380, kanji: "花見", hiragana: "はなみ", meaning: "ပန်းကြည့်ပွဲ" },
+            { no: 381, kanji: "花火", hiragana: "はなび", meaning: "မီးရှူးမီးပန်း" },
+            { no: 382, kanji: "花屋", hiragana: "はなや", meaning: "ပန်းဆိုင်" },
+            { no: 383, kanji: "国", hiragana: "くに", meaning: "နိုင်ငံ" },
+            { no: 384, kanji: "中国", hiragana: "ちゅうごく", meaning: "တရုတ်နိုင်ငံ" },
+            { no: 385, kanji: "国際", hiragana: "こくさい", meaning: "နိုင်ငံတကာ" },
+            { no: 386, kanji: "白", hiragana: "しろ", meaning: "အဖြူရောင်" },
+            { no: 387, kanji: "白い", hiragana: "しろい", meaning: "ဖြူသော" },
+            { no: 388, kanji: "白紙", hiragana: "はくし", meaning: "စာရွက်အလွတ်" },
+            { no: 389, kanji: "空", hiragana: "から", meaning: "ဗလာ / အလွတ်" },
+            { no: 390, kanji: "空気", hiragana: "くうき", meaning: "လေထု" },
+            { no: 391, kanji: "空港", hiragana: "くうこう", meaning: "လေဆိပ်" },
+            { no: 392, kanji: "電", hiragana: "でん", meaning: "လျှပ်စစ်" },
+            { no: 393, kanji: "電気", hiragana: "でんき", meaning: "လျှပ်စစ်မီး" },
+            { no: 394, kanji: "電池", hiragana: "でんち", meaning: "ဓာတ်ခဲ" },
+            { no: 395, kanji: "校", hiragana: "こう", meaning: "ကျောင်း" },
+            { no: 396, kanji: "高校", hiragana: "こうこう", meaning: "အထက်တန်းကျောင်း" },
+            { no: 397, kanji: "中学校", hiragana: "ちゅうがっこう", meaning: "အလယ်တန်းကျောင်း" }
+        ];
+
+        /* =====================================================================
+           2. CHAPTER & CUMULATIVE DECK DEFINITIONS
+           ===================================================================== */
+        const CHAPTER_DEFS = [
+            { id: "ch1", label: "Ch. 1", title: "Ch. 1", min: 1, max: 34, nextId: "ch2", nextText: "Ch. 2 (35–74)" },
+            { id: "ch2", label: "Ch. 2", title: "Ch. 2", min: 35, max: 74, nextId: "cum1_2", nextText: "Combined 1+2 (1–74)" },
+            { id: "ch3", label: "Ch. 3", title: "Ch. 3", min: 75, max: 113, nextId: "cum1_3", nextText: "Combined 1–3 (1–113)" },
+            { id: "ch4", label: "Ch. 4", title: "Ch. 4", min: 114, max: 149, nextId: "cum1_4", nextText: "Combined 1–4 (1–149)" },
+            { id: "ch5", label: "Ch. 5", title: "Ch. 5", min: 150, max: 186, nextId: "cum1_5", nextText: "Combined 1–5 (1–186)" },
+            { id: "ch6", label: "Ch. 6", title: "Ch. 6", min: 187, max: 223, nextId: "cum1_6", nextText: "Combined 1–6 (1–223)" },
+            { id: "ch7", label: "Ch. 7", title: "Ch. 7", min: 224, max: 254, nextId: "cum1_7", nextText: "Combined 1–7 (1–254)" },
+            { id: "ch8", label: "Ch. 8", title: "Ch. 8", min: 255, max: 287, nextId: "cum1_8", nextText: "Combined 1–8 (1–287)" },
+            { id: "ch9", label: "Ch. 9", title: "Ch. 9", min: 288, max: 325, nextId: "cum1_9", nextText: "Combined 1–9 (1–325)" },
+            { id: "ch10", label: "Ch. 10", title: "Ch. 10", min: 326, max: 360, nextId: "cum1_10", nextText: "Combined 1–10 (1–360)" },
+            { id: "ch11", label: "Ch. 11", title: "Ch. 11", min: 361, max: 397, nextId: "all", nextText: "All 1–397" }
+        ];
+
+        const CUMULATIVE_DEFS = [
+            { id: "cum1_2", label: "1+2", title: "1+2", min: 1, max: 74, nextId: "ch3", nextText: "Ch. 3 (75–113)" },
+            { id: "cum1_3", label: "1–3", title: "1–3", min: 1, max: 113, nextId: "ch4", nextText: "Ch. 4 (114–149)" },
+            { id: "cum1_4", label: "1–4", title: "1–4", min: 1, max: 149, nextId: "ch5", nextText: "Ch. 5 (150–186)" },
+            { id: "cum1_5", label: "1–5", title: "1–5", min: 1, max: 186, nextId: "ch6", nextText: "Ch. 6 (187–223)" },
+            { id: "cum1_6", label: "1–6", title: "1–6", min: 1, max: 223, nextId: "ch7", nextText: "Ch. 7 (224–254)" },
+            { id: "cum1_7", label: "1–7", title: "1–7", min: 1, max: 254, nextId: "ch8", nextText: "Ch. 8 (255–287)" },
+            { id: "cum1_8", label: "1–8", title: "1–8", min: 1, max: 287, nextId: "ch9", nextText: "Ch. 9 (288–325)" },
+            { id: "cum1_9", label: "1–9", title: "1–9", min: 1, max: 325, nextId: "ch10", nextText: "Ch. 10 (326–360)" },
+            { id: "cum1_10", label: "1–10", title: "1–10", min: 1, max: 360, nextId: "ch11", nextText: "Ch. 11 (361–397)" },
+            { id: "all", label: "All 1–397", title: "All 1–397", min: 1, max: 397, nextId: "ch1", nextText: "Ch. 1 (1–34)" }
+        ];
+
+        const ALL_DECK_DEFS = [...CHAPTER_DEFS, ...CUMULATIVE_DEFS];
+        const STORAGE_KEY = "neko_n5_kanji_flashcards_v1";
+
+        /* =====================================================================
+           3. STATE MANAGEMENT & LOCALSTORAGE PERSISTENCE
+           ===================================================================== */
+        const defaultState = {
+            deckId: "ch1",
+            index: 0,
+            statusFilter: "all",
+            searchQuery: "",
+            quizMode: false,
+            cardStatuses: {}, // { [no]: "unseen" | "review" | "mastered" }
+            quizStats: { correct: 0, total: 0 }
+        };
+
+        function loadState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) return { ...defaultState, cardStatuses: {}, quizStats: { correct: 0, total: 0 } };
+                const parsed = JSON.parse(raw);
+                const validDeck = ALL_DECK_DEFS.some(d => d.id === parsed.deckId);
+                return {
+                    deckId: validDeck ? parsed.deckId : "ch1",
+                    index: Number.isInteger(parsed.index) && parsed.index >= 0 ? parsed.index : 0,
+                    statusFilter: ["all", "unseen", "review", "mastered"].includes(parsed.statusFilter) ? parsed.statusFilter : "all",
+                    searchQuery: typeof parsed.searchQuery === "string" ? parsed.searchQuery : "",
+                    quizMode: Boolean(parsed.quizMode),
+                    cardStatuses: parsed.cardStatuses && typeof parsed.cardStatuses === "object" ? parsed.cardStatuses : {},
+                    quizStats: parsed.quizStats && typeof parsed.quizStats.correct === "number" && typeof parsed.quizStats.total === "number"
+                        ? parsed.quizStats
+                        : { correct: 0, total: 0 }
+                };
+            } catch (err) {
+                return { ...defaultState, cardStatuses: {}, quizStats: { correct: 0, total: 0 } };
+            }
+        }
+
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify({
+                    deckId: appState.deckId,
+                    index: appState.index,
+                    statusFilter: appState.statusFilter,
+                    searchQuery: appState.searchQuery,
+                    quizMode: appState.quizMode,
+                    cardStatuses: appState.cardStatuses,
+                    quizStats: appState.quizStats
+                }));
+            } catch (err) {
+                // Ignore storage quota errors in restricted browsing modes
+            }
+        }
+
+        const appState = loadState();
+        let isFlipped = false;
+        let activeDeckCards = [];
+
+        /* =====================================================================
+           4. DOM REFERENCES
+           ===================================================================== */
+        const dom = {
+            chapterPills: document.getElementById("chapterPills"),
+            cumulativePills: document.getElementById("cumulativePills"),
+            deckRangeLabel: document.getElementById("deckRangeLabel"),
+            progressionHint: document.getElementById("progressionHint"),
+            quickNextStepBtn: document.getElementById("quickNextStepBtn"),
+            searchInput: document.getElementById("searchInput"),
+            clearSearchBtn: document.getElementById("clearSearchBtn"),
+            quizModeBtn: document.getElementById("quizModeBtn"),
+            statusFilterGroup: document.getElementById("statusFilterGroup"),
+            masteryCounter: document.getElementById("masteryCounter"),
+            quizStatsBadge: document.getElementById("quizStatsBadge"),
+            cardCounter: document.getElementById("cardCounter"),
+            statusIndicator: document.getElementById("statusIndicator"),
+            cardScene: document.getElementById("cardScene"),
+            flashcardInner: document.getElementById("flashcardInner"),
+            cardFront: document.getElementById("cardFront"),
+            cardBack: document.getElementById("cardBack"),
+            frontNoBadge: document.getElementById("frontNoBadge"),
+            frontStatusBadge: document.getElementById("frontStatusBadge"),
+            frontKanji: document.getElementById("frontKanji"),
+            backNoBadge: document.getElementById("backNoBadge"),
+            backReading: document.getElementById("backReading"),
+            backMeaning: document.getElementById("backMeaning"),
+            speakBtn: document.getElementById("speakBtn"),
+            speechNotice: document.getElementById("speechNotice"),
+            emptyState: document.getElementById("emptyState"),
+            resetFiltersBtn: document.getElementById("resetFiltersBtn"),
+            quizPanel: document.getElementById("quizPanel"),
+            quizMissedBtn: document.getElementById("quizMissedBtn"),
+            quizKnewBtn: document.getElementById("quizKnewBtn"),
+            prevBtn: document.getElementById("prevBtn"),
+            shuffleBtn: document.getElementById("shuffleBtn"),
+            nextBtn: document.getElementById("nextBtn"),
+            markReviewBtn: document.getElementById("markReviewBtn"),
+            markMasteredBtn: document.getElementById("markMasteredBtn"),
+            resetProgressBtn: document.getElementById("resetProgressBtn"),
+            resetModal: document.getElementById("resetModal"),
+            cancelResetBtn: document.getElementById("cancelResetBtn"),
+            confirmResetBtn: document.getElementById("confirmResetBtn")
+        };
+
+        /* =====================================================================
+           5. DECK FILTERING & RENDERING LOGIC
+           ===================================================================== */
+        function getDeckDef(id) {
+            return ALL_DECK_DEFS.find(d => d.id === id) || CHAPTER_DEFS[0];
+        }
+
+        function getCardStatus(no) {
+            const st = appState.cardStatuses[no];
+            return st === "mastered" || st === "review" ? st : "unseen";
+        }
+
+        function rebuildDeck(resetIndex = false) {
+            const deckDef = getDeckDef(appState.deckId);
+            const query = appState.searchQuery.trim().toLowerCase();
+
+            activeDeckCards = rawKanjiData.filter(item => {
+                const inRange = item.no >= deckDef.min && item.no <= deckDef.max;
+                if (!inRange) return false;
+
+                const status = getCardStatus(item.no);
+                if (appState.statusFilter !== "all" && status !== appState.statusFilter) {
+                    return false;
+                }
+
+                if (query) {
+                    const numMatch = String(item.no).includes(query) || `no. ${item.no}`.includes(query);
+                    const kanjiMatch = item.kanji.toLowerCase().includes(query);
+                    const readingMatch = item.hiragana.toLowerCase().includes(query);
+                    const meaningMatch = item.meaning.toLowerCase().includes(query);
+                    return numMatch || kanjiMatch || readingMatch || meaningMatch;
+                }
+
+                return true;
+            });
+
+            if (resetIndex || appState.index >= activeDeckCards.length) {
+                appState.index = 0;
+            }
+            if (appState.index < 0) {
+                appState.index = 0;
+            }
+
+            isFlipped = false;
+            renderAll();
+            saveState();
+        }
+
+        function renderDeckPills() {
+            const makePill = (def) => {
+                const active = def.id === appState.deckId;
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.textContent = def.label;
+                btn.title = `${def.title} (No. ${def.min}–${def.max})`;
+                btn.className = active
+                    ? "px-3 py-1.5 rounded-xl text-xs font-bold bg-navy text-white shrink-0 transition cursor-pointer"
+                    : "px-3 py-1.5 rounded-xl text-xs font-semibold bg-cream text-charcoal border border-warmborder hover:border-navy shrink-0 transition cursor-pointer";
+                btn.addEventListener("click", () => {
+                    appState.deckId = def.id;
+                    rebuildDeck(true);
+                });
+                return btn;
+            };
+
+            dom.chapterPills.innerHTML = "";
+            CHAPTER_DEFS.forEach(def => dom.chapterPills.appendChild(makePill(def)));
+
+            dom.cumulativePills.innerHTML = "";
+            CUMULATIVE_DEFS.forEach(def => dom.cumulativePills.appendChild(makePill(def)));
+
+            const currentDef = getDeckDef(appState.deckId);
+            dom.deckRangeLabel.textContent = `${currentDef.title} • No. ${currentDef.min}–${currentDef.max}`;
+            dom.progressionHint.textContent = `Next step: ${currentDef.nextText}`;
+        }
+
+        function renderStatusFilters() {
+            const buttons = dom.statusFilterGroup.querySelectorAll(".status-pill");
+            buttons.forEach(btn => {
+                const isSelected = btn.dataset.status === appState.statusFilter;
+                btn.className = isSelected
+                    ? "status-pill px-3 py-1 rounded-full text-xs font-semibold bg-navy text-white border border-navy transition cursor-pointer"
+                    : "status-pill px-3 py-1 rounded-full text-xs font-semibold bg-cream text-slateink border border-warmborder hover:border-navy transition cursor-pointer";
+            });
+
+            const masteredCount = rawKanjiData.filter(item => getCardStatus(item.no) === "mastered").length;
+            dom.masteryCounter.textContent = `Mastered: ${masteredCount} / ${rawKanjiData.length}`;
+
+            dom.quizModeBtn.textContent = appState.quizMode ? "Quiz Mode: ON" : "Quiz Mode: OFF";
+            dom.quizModeBtn.className = appState.quizMode
+                ? "px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-gold bg-goldsoft text-navy transition shrink-0 cursor-pointer"
+                : "px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-warmborder bg-cream text-navy hover:border-navy transition shrink-0 cursor-pointer";
+
+            dom.quizPanel.classList.toggle("hidden", !appState.quizMode || activeDeckCards.length === 0);
+            dom.quizStatsBadge.classList.toggle("hidden", !appState.quizMode);
+
+            const { correct, total } = appState.quizStats;
+            const pct = total > 0 ? Math.round((correct / total) * 100) : 0;
+            dom.quizStatsBadge.textContent = `Quiz: ${correct}/${total} (${pct}%)`;
+        }
+
+        function formatStatusLabel(status) {
+            if (status === "mastered") return "★ Mastered";
+            if (status === "review") return "Need Review";
+            return "Unseen";
+        }
+
+        function renderCardStage() {
+            dom.flashcardInner.classList.toggle("is-flipped", isFlipped);
+
+            if (activeDeckCards.length === 0) {
+                dom.cardScene.classList.add("hidden");
+                dom.emptyState.classList.remove("hidden");
+                dom.cardCounter.textContent = "Card 0 of 0";
+                dom.statusIndicator.textContent = "—";
+                return;
+            }
+
+            dom.cardScene.classList.remove("hidden");
+            dom.emptyState.classList.add("hidden");
+
+            const card = activeDeckCards[appState.index];
+            const status = getCardStatus(card.no);
+            const label = formatStatusLabel(status);
+
+            dom.cardCounter.textContent = `Card ${appState.index + 1} of ${activeDeckCards.length}`;
+            dom.statusIndicator.textContent = label;
+            dom.statusIndicator.className = status === "mastered"
+                ? "px-2.5 py-0.5 rounded-full bg-goldsoft text-gold border border-gold/40 font-semibold"
+                : "px-2.5 py-0.5 rounded-full bg-cardwhite border border-warmborder font-medium";
+
+            // Front face: Strictly Kanji only (plus card number & status pill)
+            dom.frontNoBadge.textContent = `No. ${card.no}`;
+            dom.frontStatusBadge.textContent = label;
+            dom.frontStatusBadge.className = status === "mastered"
+                ? "px-2.5 py-1 rounded-full text-xs font-semibold bg-goldsoft text-gold border border-gold/30"
+                : "px-2.5 py-1 rounded-full text-xs font-semibold bg-cream text-slateink border border-warmborder";
+            dom.frontKanji.textContent = card.kanji;
+
+            // Back face: Strictly Japanese reading/pronunciation + Myanmar meaning (no repeated Kanji)
+            dom.backNoBadge.textContent = `No. ${card.no}`;
+            dom.backReading.textContent = card.hiragana;
+            dom.backMeaning.textContent = card.meaning;
+        }
+
+        function renderAll() {
+            renderDeckPills();
+            renderStatusFilters();
+            renderCardStage();
+        }
+
+        /* =====================================================================
+           6. INTERACTION HANDLERS (FLIP, NAV, SHUFFLE, STATUS, QUIZ, AUDIO)
+           ===================================================================== */
+        function flipCard(forceState) {
+            if (activeDeckCards.length === 0) return;
+            isFlipped = typeof forceState === "boolean" ? forceState : !isFlipped;
+            dom.flashcardInner.classList.toggle("is-flipped", isFlipped);
+        }
+
+        function goNext() {
+            if (activeDeckCards.length === 0) return;
+            isFlipped = false;
+            dom.flashcardInner.classList.remove("is-flipped");
+            appState.index = (appState.index + 1) % activeDeckCards.length;
+            renderCardStage();
+            saveState();
+        }
+
+        function goPrev() {
+            if (activeDeckCards.length === 0) return;
+            isFlipped = false;
+            dom.flashcardInner.classList.remove("is-flipped");
+            appState.index = (appState.index - 1 + activeDeckCards.length) % activeDeckCards.length;
+            renderCardStage();
+            saveState();
+        }
+
+        function shuffleActiveDeck() {
+            if (activeDeckCards.length <= 1) return;
+            for (let i = activeDeckCards.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [activeDeckCards[i], activeDeckCards[j]] = [activeDeckCards[j], activeDeckCards[i]];
+            }
+            appState.index = 0;
+            isFlipped = false;
+            renderCardStage();
+            saveState();
+        }
+
+        function setCurrentCardStatus(newStatus) {
+            if (activeDeckCards.length === 0) return;
+            const card = activeDeckCards[appState.index];
+            appState.cardStatuses[card.no] = newStatus;
+            saveState();
+
+            if (appState.statusFilter !== "all" && appState.statusFilter !== newStatus) {
+                rebuildDeck(false);
+            } else {
+                renderStatusFilters();
+                renderCardStage();
+            }
+        }
+
+        function recordQuizResult(knewIt) {
+            if (activeDeckCards.length === 0) return;
+            appState.quizStats.total += 1;
+            if (knewIt) {
+                appState.quizStats.correct += 1;
+                const card = activeDeckCards[appState.index];
+                appState.cardStatuses[card.no] = "mastered";
+            } else {
+                const card = activeDeckCards[appState.index];
+                appState.cardStatuses[card.no] = "review";
+            }
+            saveState();
+            renderStatusFilters();
+            goNext();
+        }
+
+        function speakJapanese() {
+            if (activeDeckCards.length === 0) return;
+            const card = activeDeckCards[appState.index];
+            const textToSpeak = card.hiragana || card.kanji;
+
+            if (!("speechSynthesis" in window)) {
+                dom.speechNotice.textContent = "Audio not supported in this browser";
+                return;
+            }
+
+            try {
+                window.speechSynthesis.cancel();
+                const utterance = new SpeechSynthesisUtterance(textToSpeak);
+                utterance.lang = "ja-JP";
+                utterance.rate = 0.92;
+                dom.speechNotice.textContent = "";
+                window.speechSynthesis.speak(utterance);
+            } catch (err) {
+                dom.speechNotice.textContent = "Unable to play Japanese audio";
+            }
+        }
+
+        /* =====================================================================
+           7. EVENT LISTENERS & KEYBOARD SHORTCUTS
+           ===================================================================== */
+        dom.cardFront.addEventListener("click", () => flipCard());
+        dom.cardBack.addEventListener("click", () => flipCard());
+
+        dom.cardFront.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                flipCard();
+            }
+        });
+
+        dom.cardBack.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                flipCard();
+            }
+        });
+
+        dom.speakBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            speakJapanese();
+        });
+
+        dom.prevBtn.addEventListener("click", goPrev);
+        dom.nextBtn.addEventListener("click", goNext);
+        dom.shuffleBtn.addEventListener("click", shuffleActiveDeck);
+
+        dom.markMasteredBtn.addEventListener("click", () => setCurrentCardStatus("mastered"));
+        dom.markReviewBtn.addEventListener("click", () => setCurrentCardStatus("review"));
+
+        dom.quickNextStepBtn.addEventListener("click", () => {
+            const currentDef = getDeckDef(appState.deckId);
+            appState.deckId = currentDef.nextId;
+            rebuildDeck(true);
+        });
+
+        dom.searchInput.value = appState.searchQuery;
+        dom.clearSearchBtn.classList.toggle("hidden", !appState.searchQuery);
+
+        dom.searchInput.addEventListener("input", (e) => {
+            appState.searchQuery = e.target.value;
+            dom.clearSearchBtn.classList.toggle("hidden", !appState.searchQuery);
+            rebuildDeck(true);
+        });
+
+        dom.clearSearchBtn.addEventListener("click", () => {
+            appState.searchQuery = "";
+            dom.searchInput.value = "";
+            dom.clearSearchBtn.classList.add("hidden");
+            rebuildDeck(true);
+        });
+
+        dom.resetFiltersBtn.addEventListener("click", () => {
+            appState.searchQuery = "";
+            appState.statusFilter = "all";
+            dom.searchInput.value = "";
+            dom.clearSearchBtn.classList.add("hidden");
+            rebuildDeck(true);
+        });
+
+        dom.statusFilterGroup.addEventListener("click", (e) => {
+            const btn = e.target.closest(".status-pill");
+            if (!btn) return;
+            appState.statusFilter = btn.dataset.status;
+            rebuildDeck(true);
+        });
+
+        dom.quizModeBtn.addEventListener("click", () => {
+            appState.quizMode = !appState.quizMode;
+            renderStatusFilters();
+            saveState();
+        });
+
+        dom.quizKnewBtn.addEventListener("click", () => recordQuizResult(true));
+        dom.quizMissedBtn.addEventListener("click", () => recordQuizResult(false));
+
+        // Reset modal flow
+        dom.resetProgressBtn.addEventListener("click", () => {
+            dom.resetModal.classList.remove("hidden");
+        });
+
+        dom.cancelResetBtn.addEventListener("click", () => {
+            dom.resetModal.classList.add("hidden");
+        });
+
+        dom.confirmResetBtn.addEventListener("click", () => {
+            appState.deckId = "ch1";
+            appState.index = 0;
+            appState.statusFilter = "all";
+            appState.searchQuery = "";
+            appState.quizMode = false;
+            appState.cardStatuses = {};
+            appState.quizStats = { correct: 0, total: 0 };
+            dom.searchInput.value = "";
+            dom.clearSearchBtn.classList.add("hidden");
+            try {
+                localStorage.removeItem(STORAGE_KEY);
+            } catch (err) {
+                // Ignore storage errors
+            }
+            dom.resetModal.classList.add("hidden");
+            rebuildDeck(true);
+        });
+
+        // Keyboard shortcuts when not typing inside an input
+        document.addEventListener("keydown", (e) => {
+            const tag = document.activeElement ? document.activeElement.tagName : "";
+            if (tag === "INPUT" || tag === "TEXTAREA") return;
+            if (!dom.resetModal.classList.contains("hidden")) {
+                if (e.key === "Escape") dom.resetModal.classList.add("hidden");
+                return;
+            }
+
+            if (e.code === "Space" || e.key === "Enter") {
+                e.preventDefault();
+                flipCard();
+            } else if (e.key === "ArrowRight") {
+                e.preventDefault();
+                goNext();
+            } else if (e.key === "ArrowLeft") {
+                e.preventDefault();
+                goPrev();
+            } else if (e.key === "s" || e.key === "S") {
+                e.preventDefault();
+                shuffleActiveDeck();
+            } else if (e.key === "m" || e.key === "M") {
+                e.preventDefault();
+                setCurrentCardStatus("mastered");
+            } else if (e.key === "r" || e.key === "R") {
+                e.preventDefault();
+                setCurrentCardStatus("review");
+            }
+        });
+
+        // Initialize application
+        rebuildDeck(false);
+    </script>
+</body>
+</html>
